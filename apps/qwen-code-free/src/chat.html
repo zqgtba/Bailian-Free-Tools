@@ -1,0 +1,14 @@
+<div id="chat">
+ <aside><button id="new">＋　新建会话</button><div class="sub">最近会话</div><div id="recent"></div><div id="poolInfo"></div><button id="project" title="选择工作目录">选择工作目录</button><div id="folder"></div></aside>
+ <section id="conversation">
+ <div id="bar"><strong id="title">新会话</strong><span id="model"></span><button id="remove" title="从本地会话列表移除">移除</button></div>
+ <div id="flow"><div id="welcome"><div class="emblem">›_</div><h2>今天要处理哪个项目？</h2><p>先选好工作目录，再交给 Qwen Code。需要审批的操作会在这里显示。</p><div id="suggest"><button>梳理项目结构</button><button>检查代码问题</button><button>整理研究思路</button></div></div>
+ <div id="messages"></div><div id="waiting" hidden>正在处理…</div></div>
+ <div id="compose"><textarea id="prompt" placeholder="描述任务，或粘贴代码和文件路径…　Shift + Enter 换行" rows="3"></textarea>
+ <button id="file" title="选择文件并插入路径">＋ 文件</button>
+ <div class="flex"><select id="policy" title="首选模型无免费额度时，自动回退到其他符合条件的模型"><option value="auto">自动 · 最早到期</option><option value="code">编程优先</option><option value="deep">推理优先</option><option value="fast">快速优先</option></select><span id="guard">仅免费额度</span><span id="usage"></span><button id="go">发送 ↑</button></div></div>
+ </section>
+ </div>
+ <dialog id="permission"><h3>允许这次操作？</h3><div id="op"></div><pre id="args"></pre><div class="flex"><button id="deny">拒绝</button><button id="allow">仅本次允许</button></div></dialog>
+ <dialog id="deleteDlg"><h3>从列表移除该会话？</h3><p>不会删除项目文件或 Qwen 引擎保存的记录。</p><div class="flex"><button id="keep">取消</button><button id="del">移除</button></div></dialog>
+ <div id="toast" hidden></div>

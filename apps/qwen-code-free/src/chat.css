@@ -1,0 +1,27 @@
+[hidden]{display:none!important}
+#file{float:left;font-size:12px;border:0;color:#285c62;padding:7px 4px;margin:2px 6px 0 0}
+body{font-size:14px;background:#f3f6f7}header{padding:11px 18px}header h1{font:600 19px "Segoe UI";margin-right:10px}header button,header select{font-size:13px;padding:6px 10px}
+#chatTab,#meterTab{background:transparent;border:0;color:#bdd3d9}header button.selected{background:#315965!important;color:white!important}
+main{padding:0 16px}#line{min-height:37px;font-size:12px}#meter{display:flex;flex-direction:column;flex:1;min-height:0}
+#chat{flex:1;min-height:0;display:flex;gap:14px}aside{flex:0 0 218px;min-width:0;display:flex;flex-direction:column;padding:4px 0 0}
+aside button{font-size:13px}#new{background:#14685e;color:white;border:0;padding:10px}#new:hover,#go:hover{background:#0e554f;color:white}.sub{margin:19px 8px 7px;color:#667d85;font-size:12px}
+#recent{flex:1;overflow-y:auto}#recent button{display:block;width:100%;text-align:left;border:0;background:transparent;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:10px 9px}
+#recent .current{background:#d9eee8;color:#0e655b;font-weight:600}#recent button:hover{background:#e1ebee}
+#poolInfo{padding:13px 8px;color:#18655a;font-size:12px;white-space:pre-wrap}#folder{font:12px/1.4 "Segoe UI";color:#506b79;overflow-wrap:anywhere;margin:6px;max-height:68px;overflow:auto}
+#bar{display:flex;align-items:center;padding:9px 17px;gap:10px;border-bottom:1px solid #e8eef1}#title{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;flex:1}#model{font:13px Consolas;color:#087465}#remove{font-size:12px;border:0;background:transparent;color:#6c818c}
+#flow{min-height:0;flex:1;overflow:auto;padding:20px 5% 10px;scrollbar-width:thin}#welcome{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:95%;text-align:center}
+#welcome h2{margin:14px 0 4px;font-size:23px}#welcome p{color:#607681;font-size:13px;margin:4px 0 20px}.emblem{border-radius:16px;background:#103944;font:600 32px/54px Consolas;color:#65dfbf;width:56px;height:56px}
+#suggest button{font-size:13px;margin:4px;background:#f6faf9}
+#compose{border:1px solid #c0d6d4;margin:10px 22px 18px;border-radius:14px;box-shadow:0 3px 10px #003a4210;padding:10px 12px}#compose:focus-within{border-color:#1f9c8b}
+textarea{resize:vertical;width:100%;border:0;outline:0;min-height:52px;max-height:24vh;font:14px/1.6 "Microsoft YaHei UI";color:#143340}
+#policy{padding:5px;max-width:240px;font-size:13px}#guard{background:#e2f6ee;color:#136753;padding:4px 9px;border-radius:6px;font-size:12px;white-space:nowrap}
+#usage{font-size:12px;color:#70848c;flex:1;text-align:right}#go,#allow{background:#10685c;color:white;border:none;font-weight:bold;padding:8px 20px}#go.stop{background:#ac502d}
+#messages{font-size:14px;line-height:1.75;overflow-wrap:anywhere}.user{margin:8px 0 20px auto;background:#e7f4f0;color:#113e3b;max-width:84%;padding:11px 16px;white-space:pre-wrap;border-radius:14px 14px 2px 14px;width:fit-content}.answer{margin:15px 0}.answer p{margin:8px 0}.answer h1,.answer h2,.answer h3{font-size:17px;margin:13px 0 5px}.answer pre,dialog pre,.trace pre{padding:13px;background:#16313d;color:#e0f6f5;overflow:auto;white-space:pre-wrap;border-radius:7px;font:13px/1.55 Consolas;word-break:break-word}
+.answer :not(pre)>code{background:#edf2f6;padding:2px 3px;border-radius:4px;font:13px Consolas}.answer table{white-space:normal;font-size:13px}.answer th{position:static}.answer td{cursor:default;max-width:none;font:inherit;color:inherit}
+.meta,.trace,#waiting{font-size:12px;color:#5e7481;margin:6px 0}.trace summary{cursor:pointer}.warnmsg{font-size:13px;color:#a3481f;background:#fff3e9;padding:9px 12px;border-radius:7px;margin:8px 0}
+#waiting{color:#0b7664}#waiting:before{content:'●';margin-right:6px}
+dialog{width:min(670px,83vw);border-radius:15px;border:1px solid #c8dadd;color:#153b44;padding:15px 22px}dialog::backdrop{background:#0e2e3c65}dialog pre{max-height:48vh}dialog .flex{justify-content:flex-end}
+#toast{position:fixed;bottom:60px;left:50%;transform:translateX(-50%);background:#173641;color:white;padding:10px 16px;border-radius:9px;max-width:80%}
+@media(max-width:980px){aside{flex-basis:174px}#area,#guard{display:none}header{padding:9px 12px}header h1{font-size:16px;margin-right:0}header .flex{gap:5px}header button,header select{font-size:12px;padding:5px 6px}#compose{margin:10px}#flow{padding:12px 18px}#policy{max-width:180px}}
+@media(max-width:790px){.logo,#usage{display:none}aside{flex-basis:145px}#chat{gap:7px}header h1{font-size:13px}#line{flex-wrap:wrap;gap:3px}#time{font-size:11px}}
+

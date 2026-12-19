@@ -1,0 +1,5 @@
+<meta charset="utf-8"><button onclick="g=0;p=1;draw()">有额度模型总数 12 个</button><button onclick="g=1;p=1;draw()">额度用尽或过期模型 3 个</button><div id="view"></div><script>
+const data=/*DATA*/;let p=1,g=0;function draw(){
+let list=data.filter(x=>x[5]===(g?'old':'active'));
+document.getElementById("view").innerHTML='<table>'+list.slice((p-1)*10,p*10).map(([id,t,a,b,d,group,st])=>'<tr><td>'+id+'</td><td>'+t+'</td><td>剩 '+a+' / 共 '+b+'</td><td>'+(d==='month'?'每月1日额度重置 · 长期有效':d?d.replaceAll("-","/")+'剩余 24 天':'-')+'</td><td>'+st+'</td></tr>').join('')+'</table><ul><li>共'+list.length+'条</li><li class="costing-balance-pagination-item-active">'+p+'</li><li title="下一页" onclick="p++;draw()">下一页</li></ul>'
+}draw()</script>

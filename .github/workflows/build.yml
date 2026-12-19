@@ -41,7 +41,7 @@ jobs:
           name: blank-windows
           path: dist/*.png
           retention-days: 3
-  prerelease:
+  publish:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: build
     runs-on: ubuntu-latest
@@ -52,16 +52,18 @@ jobs:
       - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
         with:
           name: portable
-      - name: Verify checksums and publish prerelease
+      - name: Verify checksums and publish release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd dist
           sha256sum --check --strict SHA256SUMS.txt
-          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --title "Bailian Free Tools $GITHUB_REF_NAME · 预发布" --notes-file ../CHANGELOG.md *.zip SHA256SUMS.txt
+          flags=()
+          if [[ "$GITHUB_REF_NAME" == *-* ]]; then flags+=(--prerelease); fi
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag "${flags[@]}" --title "Bailian Free Tools $GITHUB_REF_NAME" --notes-file ../CHANGELOG.md *.zip SHA256SUMS.txt
   verify-downloads:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: prerelease
+    needs: publish
     runs-on: windows-2022
     timeout-minutes: 6
     permissions:

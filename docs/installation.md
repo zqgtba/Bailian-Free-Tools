@@ -28,4 +28,4 @@ cd Bailian-Free-Tools
 
 若本机策略拦截脚本，请先检查文件和组织策略。仅构建单个程序可用 `-App monitor` 或 `-App qwen`。脚本校验 Python 3.13.9、Node 24.22.3、WebView2 SDK 1.0.3650.58 和官方 CLI 0.29.3 的 SHA256。npm ci 依照 package-lock.json 校验其余依赖，忽略安装脚本。内置 .NET Framework x64 csc.exe 编译 WinForms 宿主。输出在 dist，缓存与临时测试数据在 .build，构建结束后可清理。可重复构建不保证时间戳、编译器和 ZIP 元数据逐字节一致。
 
-普通构建运行离线读取、路由及 CLI 集成测试（按所选应用）；-Test 还会在交互式 Windows 桌面运行分页测试、解压并以隔离模式启动正式 EXE，检查空白界面、桥接就绪和 DPAPI 往返。分发前运行两款完整测试。脚本不会使用你的安装目录。GitHub Actions 在 main 代码推送、手动触发或版本标签时构建。只有与 package.json 匹配的 v 标签会在成功后创建预发布。
+普通构建运行离线读取、路由及 CLI 集成测试（按所选应用）；-Test 还会在交互式 Windows 桌面运行分页测试、解压并以隔离模式启动正式 EXE，检查空白界面、桥接就绪和 DPAPI 往返。分发前运行两款完整测试。脚本不会使用你的安装目录。GitHub Actions 在 main 代码推送、手动触发或版本标签时构建。只有与 package.json 版本匹配的 v 标签会在测试成功后发布。常规版本标签发布正式版，带有 -rc.1 等预发布后缀的版本标签发布测试版。

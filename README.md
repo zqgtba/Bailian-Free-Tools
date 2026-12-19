@@ -1,6 +1,6 @@
 # 百炼免费额度工具箱
 
-[English](README_EN.md) · [下载预发布版](https://github.com/zqgtba/Bailian-Free-Tools/releases) · [安装](docs/installation.md) · [配置](docs/configuration.md) · [测试范围](docs/verification.md) · [更新记录](CHANGELOG.md)
+[English](README_EN.md) · [下载正式版](https://github.com/zqgtba/Bailian-Free-Tools/releases) · [安装](docs/installation.md) · [配置](docs/configuration.md) · [测试范围](docs/verification.md) · [更新记录](CHANGELOG.md)
 
 用一个 Windows 看板查看阿里云百炼免费额度，也可以在 Qwen Code Free 中直接使用这些额度开展编程会话。两个工具都面向北京地域，可独立运行。
 
@@ -13,7 +13,7 @@
 | [百炼额度助手](https://github.com/zqgtba/Bailian-Free-Tools/releases/download/v1.0.0/Bailian-Quota-Monitor-v1.0.0-Windows-x64.zip) | 看剩余量、总量、百分比和到期时间，按模型搜索、筛选和排序 | 百炼控制台登录 |
 | [Qwen Code Free](https://github.com/zqgtba/Bailian-Free-Tools/releases/download/v1.0.0/Qwen-Code-Free-v1.0.0-Windows-x64.zip) | 内置额度看板，按免费额度选模型，在指定目录进行多轮会话和工具审批 | 同一账号的北京普通 API Key |
 
-**v1.0.0 为预发布版。** Windows 10/11 x64 需 .NET Framework 4.8 和 Edge WebView2 Evergreen。下载 [SHA256SUMS.txt](https://github.com/zqgtba/Bailian-Free-Tools/releases/download/v1.0.0/SHA256SUMS.txt)，按[校验步骤](docs/installation.md)核对文件后完整解压。双击对应 EXE，保留 Qwen 包内的 runtime 目录。程序未签名。
+**v1.0.0 正式版。** Windows 10/11 x64 需 .NET Framework 4.8 和 Edge WebView2 Evergreen。下载 [SHA256SUMS.txt](https://github.com/zqgtba/Bailian-Free-Tools/releases/download/v1.0.0/SHA256SUMS.txt)，按[校验步骤](docs/installation.md)核对文件后完整解压。双击对应 EXE，保留 Qwen 包内的 runtime 目录。程序未签名。
 
 ## 第一次使用
 

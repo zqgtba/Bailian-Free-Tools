@@ -6,7 +6,7 @@ Two independent Windows x64 applications for Alibaba Cloud Model Studio (Bailian
 
 > **Check billing controls first.** Alibaba Cloud supplies all free allowances. These third-party tools provide no credits, cannot bypass billing and cannot guarantee zero charges. The developer is unaffiliated with Alibaba Cloud, Tongyi Qianwen and the official Qwen Code project.
 
-## Download v1.0.0 prerelease
+## Download v1.0.0
 
 | Portable ZIP | Use it for | Access required |
 |---|---|---|

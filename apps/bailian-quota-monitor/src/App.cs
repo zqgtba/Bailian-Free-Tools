@@ -137,7 +137,6 @@ class MonitorForm:Form {
     ok=await ui.ExecuteScriptAsync("!!(snapshot.seed && !items.length && document.querySelector(\"#status\").textContent.includes(\"登录\"))")=="true";
    }
    if(ok){
-    
     using(var f=File.Create("preview.png"))await ui.CoreWebView2.CapturePreviewAsync(CoreWebView2CapturePreviewImageFormat.Png,f);
     Environment.ExitCode=0;
    }

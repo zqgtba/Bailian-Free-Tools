@@ -11,7 +11,7 @@ export function start(notify,remote=endpoint){
  let key='',active=null,session='',token='',pending=new Map();
  const state={snapshot:null,sticky:'',blocked:new Set(),mode:'auto'};
  const server=http.createServer(async(req,res)=>{
-  if(!active||req.headers.authorization!=='Bearer '+token||req.method!=='POST'||req.url!=='/v1/chat/completions'){
+  if(!active||!token||active.failure||active.cancelled||req.headers.authorization!=='Bearer '+token||req.method!=='POST'||req.url!=='/v1/chat/completions'){
    res.writeHead(403);res.end();return;
   }
   const run=active;

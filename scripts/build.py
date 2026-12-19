@@ -107,12 +107,13 @@ def package(app,title,exe):
  for name in ['LICENSE','THIRD_PARTY_NOTICES.md','CHANGELOG.md','SECURITY.md']: copy(Path(name),dest/name)
  for name in ['LICENSE','NOTICE']:copy(sdk/(name+'.txt'),lic/('WebView2-'+name+'.txt'))
  copy(app/'README.md',dest/'使用说明.md')
- for file in Path('docs').glob('*.md'):copy(file,dest/'docs'/file.name)
+ for name in ['architecture','configuration','installation','model-routing','verification']:
+  copy(Path('docs')/(name+'.md'),dest/'docs'/(name+'.md'))
  if app==qwen:
   runtime=dest/'runtime'
   copy(nodehome/'node.exe',runtime/'node.exe')
   copy(nodehome/'LICENSE',lic/'Node.txt')
-  for file in Path('licenses').glob('*'):copy(file,lic/file.name)
+  for name in ['CLI-NOTICES.txt','PCRE2.md','ripgrep-MIT.txt']:copy(Path('licenses')/name,lic/name)
   for name in ['dompurify','marked','zod']:copy(modules/name/'LICENSE',lic/(name+'.txt'))
   engine(runtime)
  else:
@@ -121,7 +122,10 @@ def package(app,title,exe):
   if gui:
    run(work/'trial.exe',cwd=work,timeout=90)
    result=(work/'trial/test.txt').read_text(encoding='utf-8-sig')
-   require(result.startswith('15 [15,') and 'demo-12' in result and '2027-01-01' in result,'mock reader failure')
+   count,raw=result.split(' ',1)
+   data=json.loads(raw)
+   require(count=='15' and data[:8]==[15,'12','0','0','1','3',1,3],'mock category failure')
+   require('demo-12' in data[8] and data[9:]==['2027-01-01','2027-01-01'],'mock search/date failure')
  compile_app(app,dest/exe)
  manifest=tree(dest)
  path=out/(title+'-'+version+'-Windows-x64.zip')

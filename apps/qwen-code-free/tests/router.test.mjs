@@ -32,7 +32,7 @@ test('a disconnect after a successful header never replays',async()=>{
 test('no provider add-ons',()=>{assert.equal(requestBody({...req,enable_search:true},a).enable_search,undefined);assert.throws(()=>requestBody({...req,tools:[{type:'web_search'}]},a))});
 
 test('no candidate means zero provider calls',async()=>{
- for(const snapshot of [null,{...sample(),rows:[]},{...sample(),rows:[row(a,'month'),row(b,'forever'),row(c,'2099-01-01','0')]}]){
+ for(const snapshot of [null,{...sample(),rows:[]},{...sample(),rows:[row(a,'month'),row(a,'2099-02-31'),row(b,'forever'),row(c,'2099-01-01','0')]}]){
   let calls=0;
   await assert.rejects(route({...state(),snapshot},req,()=>{calls++},()=>{}),/没有可用/);
   assert.equal(calls,0);

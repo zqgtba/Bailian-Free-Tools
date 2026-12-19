@@ -59,3 +59,30 @@ jobs:
           cd dist
           sha256sum --check --strict SHA256SUMS.txt
           gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --title "Bailian Free Tools $GITHUB_REF_NAME · 预发布" --notes-file ../CHANGELOG.md *.zip SHA256SUMS.txt
+  verify-downloads:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: prerelease
+    runs-on: windows-2022
+    timeout-minutes: 6
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: portable
+          path: original
+      - name: Download public assets, compare against build and launch extracted EXEs
+        shell: pwsh
+        run: |
+          $url = "https://github.com/$env:GITHUB_REPOSITORY/releases/download/$env:GITHUB_REF_NAME"
+          foreach ($file in Get-ChildItem original/dist -File) {
+            Invoke-WebRequest "$url/$($file.Name)" -OutFile $file.Name -MaximumRetryCount 3 -RetryIntervalSec 5
+            if ((Get-FileHash $file.FullName).Hash -ne (Get-FileHash $file.Name).Hash) { throw 'Release mismatch' }
+            if ($file.Extension -ne '.zip') { continue }
+            Expand-Archive -LiteralPath $file.Name -DestinationPath $file.BaseName
+            $exe = @(Get-ChildItem $file.BaseName -Filter *.exe -File)
+            if ($exe.Count -ne 1) { throw 'Missing desktop executable' }
+            $process = Start-Process -FilePath $exe[0].FullName -WorkingDirectory $exe[0].DirectoryName -ArgumentList '--self-test' -PassThru
+            if (!$process.WaitForExit(90000) -or $process.ExitCode -ne 0) { throw 'Startup failed' }
+            Write-Host "Verified $($file.Name)"
+          }

@@ -13,3 +13,5 @@
 | Build tools | esbuild 0.28.2 (MIT), Python 3.13.9 (PSF), npm and the system C# compiler are build-only. License texts remain with their distributions. |
 
 The monitor package does not redistribute the Qwen stack. The CLI distribution bundles third-party code with inline license annotations. Its manifest does not enumerate every transitive bundle component. Independent legal review of all bundled code is pending. Keep all notices intact.
+
+The supplementary licenses/CLI-NOTICES.txt inventory maps 291 distinct npm names visible in CLI JS module paths to 388 candidate package versions in the upstream lockfile. Ambiguous versions are included conservatively. The package manifest and README for @wecom/aibot-node-sdk specify MIT without a standalone license file. The supplemental attribution is identified as such. The Apache-2.0 license of this repository does not replace these terms. No top-level NOTICE was present at the pinned Qwen Code revision.

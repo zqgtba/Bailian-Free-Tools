@@ -8,8 +8,8 @@ export function amount(s){
 }
 export function pool(snapshot,{mode='auto',sticky='',blocked=new Set(),now=Date.now()}={}){
  const stamp=Date.parse(snapshot?.time?.replace(' ','T')+'+08:00');
- if(!Number.isFinite(stamp)||snapshot.seed||stamp>now+30000||now-stamp>600000) return [];
- const eligible=snapshot.rows.filter(([id,t,a,b,d,g,on])=>models.includes(id)&&g==='active'&&on==='已开启'&&amount(a)>0&&/^\d{4}-\d\d-\d\d$/.test(d)&&d>=day(now)&&!blocked.has(id));
+ if(!Number.isFinite(stamp)||!Array.isArray(snapshot.rows)||snapshot.seed||stamp>now+30000||now-stamp>600000) return [];
+ const eligible=snapshot.rows.filter(([id,t,a,b,d,g,on])=>models.includes(id)&&g==='active'&&on==='已开启'&&amount(a)>0&&/^\d{4}-\d\d-\d\d$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().startsWith(d)&&d>=day(now)&&!blocked.has(id));
  const rank=id=>mode===id?-1:mode==='code'?(/code/.test(id)?0:/deepseek|qwen3.8-max/.test(id)?1:2):mode==='fast'?(/flash/.test(id)?0:1):mode==='deep'?(/-max|deepseek-v4-pro|glm-5.3|kimi-k3/.test(id)?0:1):0;
  return eligible.sort((a,b)=>Number(b[0]===sticky)-Number(a[0]===sticky)||
    (mode===b[0]?1:mode===a[0]?-1:0)||a[4].localeCompare(b[4])||rank(a[0])-rank(b[0])||amount(a[2])-amount(b[2])||models.indexOf(a[0])-models.indexOf(b[0])).map(r=>r[0]);
